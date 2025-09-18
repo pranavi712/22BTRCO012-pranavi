@@ -1,0 +1,14 @@
+// src/middleware/logger.js
+export async function Log(stack, level, pkg, message) {
+  try {
+    const response = await fetch("http://20.244.56.144/evaluation-service/logs", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ stack, level, package: pkg, message })
+    });
+
+    return await response.json();
+  } catch (error) {
+    console.error("Logging failed:", error);
+  }
+}
